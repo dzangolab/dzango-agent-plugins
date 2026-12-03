@@ -54,7 +54,7 @@ Agent skills for the software development life cycle (product requirements, tech
 Listed in the order they're used:
 
 - `feature`: interviews the user to turn a vague feature request into a single feature document: the product requirements for exactly one feature.[^feature]
-  - The document is AI-XF 0.5 markdown, a superset of OKF 0.2: intent, type, context, personas, outcomes, boundaries, rollout stages, acceptance criteria (grouped by stage), and the user's screenshots, mockups and prototypes.
+  - The document is AI-XF 0.5 markdown, a superset of OKF 0.2: intent, type, context, personas, outcomes, boundaries, rollout stages, deliverables, acceptance criteria (grouped by stage), the user's screenshots, mockups and prototypes, and the open questions no single section can answer.
   - The document is drafted as the interview goes: it is created once the feature is framed and updated after each confirmed answer, so the user can follow it in a markdown preview.
   - It is written as by a non-technical product manager, with no technical assumption, and it adds nothing the user didn't confirm.
   - It is checked against the similar or related features the app already has, to avoid unintended redundancy and to match their patterns, and it asks for examples of similar features in other apps, with their screenshots, screen captures and links.
@@ -62,6 +62,7 @@ Listed in the order they're used:
 - `specs`: interviews the user to turn a messy request into a single technical spec for exactly one feature, bug fix or refactoring.[^specs]
   - The spec is AI-XF 0.5 markdown, a superset of OKF 0.2.
   - The skill first settles the codebase scope (a single repo, an app in a monorepo, or several repos) and the folder the specs live in.
+  - A spec written from a feature document is named after it, as `<feature-id>-spec.md`, so that the two files never share a name.
   - The spec is drafted live: it is created once the subject is framed, the skill writes its proposals in the document rather than in the chat, and each step the user approves is committed and pushed to a draft pull request; a rejected proposal is reverted or revised.
 - `design`: proposes a design for a given spec, as an architecture document made mainly of C4 diagrams in Mermaid.[^design]
   - It identifies all the sub-systems involved, in a System context and a Container diagram, with Component and Deployment diagrams where needed.
