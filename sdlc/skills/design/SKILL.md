@@ -53,6 +53,10 @@ When it's unusable:
 2. **If the user accepts,** run the `specs` skill to its end, then design from the spec it produces, without assessing it again.
 3. **If the user declines,** go on only if a few questions can close the gaps; record what they settle under Scope as a stated assumption. Otherwise stop, and say what's missing.
 
+A spec written by the `specs` skill maps directly. A spec with a source (see [its template](../specs/template-source.md)) doesn't repeat its source: read the two together, through the spec's `specifies` link. The source gives the personas, boundaries, rollout stages and acceptance criteria (its own IDs, e.g. `AC-3`, stand for the user stories' criteria, its acceptance criteria groups for the user stories); the spec gives its deliverables and technical choices (Intent and deliverables, Technical choices), and the technical behaviour for each of them (Requirements, technically), so each acceptance criteria group of the source gets a workflow, the constraints, edge cases, interfaces and data, the delivery per stage and the blast radius.
+
+The spec's Made technical choices (any spec written by the `specs` skill has them) fix the technologies, contracts and placements they cover: design within them. An Open choice without an accepted ADR is shown as undecided in the diagrams, with each option it could take, and raised with the user.
+
 A usable spec in another format is mapped onto the same concepts (intent, type, constraints, boundaries, edge cases, user stories or requirements, rollout phases, prerequisites, blast radius). When it has requirements but no user stories, group them into the scenarios that will get a workflow. Confirm the mapping with the user before designing.
 
 ## C4 conventions
