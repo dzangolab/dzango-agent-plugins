@@ -12,8 +12,8 @@ Never decide for the user: propose options and a recommendation, and record only
 ## Rules
 
 - **One spec.** The input is one technical spec. When it isn't usable (ambiguous, contradictory, or missing what the choices depend on), offer to run it through the [specs skill](../specs/SKILL.md) first, as the [plan skill](../plan/SKILL.md) does.
-- **Strong choices only.** Most choices are routine: follow the codebase's existing patterns, and don't write them up. A strong choice is one that's costly to reverse, that shapes several sub-systems or their contracts, that adds a technology or a dependency, or that has lasting consequences on cost, security or operations.
-- **An ADR where appropriate:** when the choice will outlive this spec, is hard to reverse, or affects work beyond this spec, or when the team will one day ask why it was made. A strong choice that doesn't meet that bar is reported in your final reply, for the plan, not written as an ADR.
+- **The spec's open choices.** The input is the Open part of the spec's [Technical choices](../specs/SKILL.md#technical-choices): the choices it leaves to be made. Its Made choices are given: don't decide them again. A spec without that section is read for the strong choices it leaves open: costly to reverse, shaping several sub-systems or their contracts, adding a technology or a dependency, or with lasting consequences on cost, security or operations.
+- **One ADR for each open choice.** Every open choice of the spec gets its ADR. A choice the user finds doesn't need one is an easy decision: it isn't written up, and goes back to the spec's Made choices, with the user. A strong choice the spec missed is proposed for its Open choices first, then gets its ADR like the others.
 - **One decision per ADR.** Two choices that can be made independently are two ADRs.
 - **Real options.** At least two workable technical solutions for each choice: don't add a straw man to make up the number. If you can only find one, say why it has no credible alternative, and ask the user whether they see one.
 - **Grounded in the code.** Read the codebase scope recorded in the spec's Blast radius: the options and their trade-offs reflect the code as it is, its existing patterns and dependencies. Follow the spec's rules on working copies (see the [specs skill](../specs/SKILL.md#codebase-scope)).
@@ -40,11 +40,11 @@ Each ADR is an [AI-XF 0.5](https://github.com/DavidROliverBA/ai-xf-format/blob/m
 
 1. Read the spec, its linked documents (the requirements document it `specifies`, its dependencies), and the existing ADRs.
 2. Read the code in the spec's codebase scope, where the choices land.
-3. List the strong choices the spec leaves open, starting from its Strong technical choices section when it has one (a spec with a source does), and propose them to the user, saying for each whether it warrants an ADR. Agree on the list before going further.
+3. List the spec's open choices (and any strong choice it missed), and agree the list with the user: each one gets an ADR, unless the user finds it an easy decision.
 4. For each agreed choice, one at a time: present the options with their trade-offs against the spec's constraints and the coupling each creates, and your recommendation. Use your structured question tool (e.g. `AskUserQuestion` in Claude Code) for the decision. Write the ADR as soon as the user decides, with `status: draft`, following [template.md](template.md) or the project's format exactly.
 5. Update the bundle's `index.md` and `log.md` if they exist, and run the validator if available (see the specs skill).
 6. Publish the ADRs as a pull request, as described in [Publishing in the specs skill](../specs/SKILL.md#publishing), with a branch named after the spec (e.g. `docs/<spec-id>-adrs`) and a commit such as `docs(adr): add the ADRs of <spec-id>`. The pull request's review and merge accept them.
-7. In your final reply, give the pull request's URL, and list the ADRs and their decisions, the strong choices left to a feasibility step, those that didn't warrant an ADR, and the next steps: the design, test plan and implementation plan (e.g. `/sdlc:design`, `/sdlc:tests`, `/sdlc:plan <path to the spec>` in Claude Code), which build on these ADRs.
+7. In your final reply, give the pull request's URL, and list the ADRs and their decisions; the choices that move to the spec's Made choices, with the basis ADR, once the pull request is merged (the spec is updated through the specs skill, or by hand); the choices left to a feasibility step; those the user found easy, for the spec's Made choices; and the next steps: the design, test plan and implementation plan (e.g. `/sdlc:design`, `/sdlc:tests`, `/sdlc:plan <path to the spec>` in Claude Code), which build on these ADRs.
 
 ## Quality checklist
 

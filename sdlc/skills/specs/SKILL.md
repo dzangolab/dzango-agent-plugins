@@ -5,7 +5,10 @@ description: Write a single high-quality technical spec document (AI-XF 0.5 mark
 
 # Specs
 
-Produce one technical spec document, in markdown conforming to AI-XF 0.5 (see [AI-XF format](#ai-xf-format)), that makes the next SDLC steps (design, test plan, implementation plan, implementation) easy and reliable.
+Produce one technical spec document, in markdown conforming to AI-XF 0.5 (see [AI-XF format](#ai-xf-format)), that makes the next SDLC steps (design, test plan, implementation plan, implementation) easy and reliable. The spec:
+
+- states what the work delivers, concretely, up front: the releases, new packages or services, migrations, configuration, feature flags and documentation it produces (see [Deliverables](#deliverables));
+- clarifies the technical choices, made and open, so the next steps don't decide them again (see [Technical choices](#technical-choices)).
 
 The user's input will be messy, unclear, ambiguous and full of holes. Your first job is to **ask questions and clarify intent**, not to write. Never assume: every fact, choice and inference that ends up in the spec must be validated by the user.
 
@@ -28,10 +31,9 @@ The source holds the product side; the spec adds the technical side.
 - **Link, don't restate.** Never copy the source's intent, context, personas, outcomes, boundaries, rollout stages, acceptance criteria or visuals. Cite them by link, to the section or the item, and write only what is technical next to the link. A reader needs both documents, and neither repeats the other.
 - **Every source item is covered.** Each acceptance criterion (for a bug report, each expected behaviour; for a refactoring request, each behaviour that must stay identical) gets one row in Requirements, technically, and each rollout stage gets its sub-section in Delivery per stage. The Coverage section is the check.
 - **No product decision.** A product question the spec needs answered, a gap or a contradiction in the source, is not settled in the spec: list it under Source, tell the user, and point them to the source's owner and the skill that wrote the source (e.g. `/sdlc:feature`, or `/12deg:feature review` for a 12deg feature). The part of the spec it blocks stays an open question until the source changes.
-- **The source's technical notes are not decisions.** Take each one as a proposal: adopted, rejected with a reason, or left to an ADR, as the user decides.
+- **The source's technical notes are not decisions.** Each one becomes a [technical choice](#technical-choices), made or open, as the user decides.
 - **Only technical questions in the interview.** Ask about what the source can't say: the code as it is, contracts, data, failure modes, permissions as rules, observability, delivery order. Never ask the user again what the source already answers.
 - **No diagrams.** The workflows are drawn with the [design skill](../design/SKILL.md).
-- **Strong technical choices are listed, not made.** Each goes to the [adr skill](../adr/SKILL.md).
 
 ## Rules
 
@@ -43,7 +45,24 @@ The source holds the product side; the spec adds the technical side.
   2. park it for a later discussion.
 - **Validate, don't assume.** When you infer something (from the code, the conversation, or common practice), present it as a proposal and get a yes/no before writing it down.
 - **Watch out for unjustified couplings.** When the request, the code you explore, or the spec itself makes one component depend on another — or know about its internals — without a clear reason, flag it to the user. Typical signs: a generic or shared package that knows about a specific app or consumer, a component reaching into another's internals instead of its public API, a new circular dependency, two components that must change or ship together, or a feature that only works with one particular implementation of a dependency. Ask why the coupling is needed: if the user justifies it, record the reason in the spec (Constraints or Blast radius); if not, agree with the user on a decoupled outcome to specify instead.
-- **What, not how.** The spec states the problem, the expected outcome and its limits; with a source, it also states the technical behaviour, contracts and data that deliver it. It does not contain an implementation plan, task breakdown, or code — those are later steps.
+- **What, and the technical choices, not the plan.** The spec states the problem, the expected outcome and its limits, what the work delivers, and the [technical choices](#technical-choices), made and open; with a source, it also states the technical behaviour, contracts and data that deliver it. It does not contain an implementation plan, task breakdown, or code — those are later steps.
+
+## Deliverables
+
+The first section, with the intent: what the work produces, one row per deliverable, so a reader sees at once what will ship. Each package or app released, with the kind of version bump, and every breaking change flagged; each new package or service; each data migration; each configuration or infrastructure change; each feature flag; each documentation update. With several rollout phases or stages, each deliverable names the one that ships it, and each phase or stage ships at least one. When the source has deliverables of its own (e.g. the Deliverables section of a feature document), each row links the one it serves rather than restating it. Rollout, or Delivery per stage, then says how and in which order they ship.
+
+## Technical choices
+
+The spec clarifies the technical choices the work involves, in one section with two parts (see [template.md](template.md) and [template-source.md](template-source.md)):
+
+- **Made:** choices already settled, each with its basis:
+  - **Requirement:** a constraint or a requirement (a source item) imposes it;
+  - **Existing architecture:** the code already does it this way (name the path, or the existing ADR);
+  - **Easy decision:** one obvious, reversible, local option, with the reason in one line. A reason that needs more, or two credible options, makes the choice open;
+  - **ADR:** an open choice whose ADR has since been accepted.
+- **Open:** choices still to be made, the open technical questions. **Each one requires an ADR**, written with the [adr skill](../adr/SKILL.md): the spec lists the question, why it matters, the options known and what it blocks, and decides nothing. The sections it blocks say "depends on <question>". When its ADR is accepted, the choice moves to Made, with the basis ADR.
+
+List a choice when a reader could otherwise wonder: a technology, a contract shape, where something lives, an existing pattern deliberately followed. Routine choices that just follow the code's existing patterns are not listed. Every choice, and whether it is made or open, is validated with the user.
 
 ## Codebase scope
 
@@ -155,13 +174,15 @@ Work through the sections in order (see [template.md](template.md), or [template
 - Rollout: ask whether the change ships in one go or in phases. For phases, agree on their order, what each delivers, who gets it, and its exit criteria. Phases split the delivery of this one subject; they never smuggle in another feature, bug fix or refactoring.
 - Prerequisites: for each phase, ask what must be in place before work on it starts (other specs, infrastructure, access, data, decisions). Record "None" only once the user confirms nothing is needed. A prerequisite that is another spec in the bundle also gets a `depends-on` link.
 - Blast radius (existing systems): explore the code to find the components likely to be impacted (callers, dependants, shared contracts, data, config, tests; use a code index's impact analysis, such as CodeGraph's blast-radius summary, when you have one and the repo is indexed), across every repository in the codebase scope. Present them to the user as hypotheses, together with the kind of impact, and ask what you missed — the user often knows about consumers outside the scope.
+- Deliverables: from the subject and the blast radius, propose what the work produces (releases and their version bump, new packages or services, migrations, configuration, feature flags, documentation), and which phase or stage ships each; the user confirms.
+- [Technical choices](#technical-choices): propose the choices found in the code, the requirements and, with a source, its technical notes, each as made (with its basis) or open; the user confirms each one, and whether it is made or open. Never settle an open choice in the interview: it goes to an ADR.
 - Keep a running list of open questions. The interview is done when every section can be written without an assumption.
 
 Type-specific questions to cover:
 
 - **Feature:** who asked for it and why now; the pain point it resolves; how users cope today; similar features in other apps (links); what "done" looks like for the user.
-- **Bug fix:** exact steps to reproduce; expected vs actual behaviour; environment (version, browser/OS, config, data); frequency and severity; when it started (regression? which change?); logs, errors, screenshots; known workarounds.
-- **Refactoring:** the code-quality pain (duplication, coupling, testability, performance, readability); which modules are in scope; what must stay strictly identical (public API, behaviour, outputs, performance budget); how equivalence will be proven.
+- **Bug fix:** the fix approach is a technical choice, the root cause is not; exact steps to reproduce; expected vs actual behaviour; environment (version, browser/OS, config, data); frequency and severity; when it started (regression? which change?); logs, errors, screenshots; known workarounds.
+- **Refactoring:** the target structure is a technical choice; the code-quality pain (duplication, coupling, testability, performance, readability); which modules are in scope; what must stay strictly identical (public API, behaviour, outputs, performance budget); how equivalence will be proven.
 
 ### 3. Draft
 
@@ -179,6 +200,7 @@ Type-specific questions to cover:
 5. [Publish](#publishing) the draft as a pull request.
 6. In your final reply, give the pull request's URL, and list:
    - any open questions left in the spec;
+   - the open technical choices, each to be settled in an ADR, with the next step: the adr skill (e.g. `/sdlc:adr <path to the spec>` in Claude Code);
    - the side issues and what the user decided for each (separate spec / later discussion), so nothing is lost.
 
 ## Publishing
@@ -206,7 +228,9 @@ Without a git repository or a remote to push to, write the files and ask the use
 Before presenting the draft, check that:
 
 - [ ] Exactly one subject and one type.
-- [ ] With a source: nothing the source says is restated, only linked; every source item has its row in Requirements, technically, and every rollout stage its sub-section in Delivery per stage; Coverage is all checked; no product question is answered in the spec; each technical note of the source is adopted, rejected or left to an ADR; the sections below that the source covers (personas, user stories, workflow) don't apply.
+- [ ] Deliverables: one row per deliverable, each with its kind, where it lives, its version bump (breaking changes flagged) and the phase or stage that ships it; every phase or stage ships at least one.
+- [ ] Technical choices: every made choice has one basis (requirement, existing architecture, easy decision, ADR) and its reference; every easy decision fits in one line; every open choice has why it matters, the options known, what it blocks, and its ADR or "To write"; no open choice is decided anywhere in the spec.
+- [ ] With a source: nothing the source says is restated, only linked; every source item has its row in Requirements, technically, and every rollout stage its sub-section in Delivery per stage; Coverage is all checked; no product question is answered in the spec; each technical note of the source is a made or open technical choice; the sections below that the source covers (personas, user stories, workflow) don't apply.
 - [ ] The intent fits in one to three sentences and a newcomer understands it.
 - [ ] Every persona has at least one concrete gain or loss; negative impacts are stated, not hidden.
 - [ ] Constraints are hard, verifiable requirements; boundaries list what is explicitly out of scope.

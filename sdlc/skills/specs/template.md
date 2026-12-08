@@ -46,9 +46,21 @@ For a spec written from a requirements document only: the document it specifies,
 
 Specifies [<requirements document title>](/<path to the requirements document>.md).
 
-## 1. Intent
+## 1. Intent and deliverables
 
-<!-- One to three sentences: the purpose of this work and the outcome it delivers. -->
+<!--
+First, one to three sentences: the purpose of this work and the outcome it delivers.
+Then what the work produces, concretely, one row per deliverable: each package or app released, with the kind of
+version bump (flag every breaking change); each new package or service; each data migration; each config or
+infrastructure change; each feature flag; each documentation update. With several rollout phases, the phase that
+ships it (section 9); otherwise "Single phase".
+-->
+
+<purpose and outcome>
+
+| Deliverable | Kind | Where | Version | Phase |
+| ----------- | ---- | ----- | ------- | ----- |
+| <name, e.g. @scope/package release> | Release / New package / New service / Migration / Config / Infrastructure / Feature flag / Docs | <repository[/package path]> | <major / minor / patch, "breaking" when it is; or "—"> | <Phase 1: <name>, or "Single phase"> |
 
 ## 2. Context
 
@@ -79,7 +91,38 @@ Examples: "No new feature", "Public API unchanged", "Response time ≤ 200 ms at
 
 - <constraint>
 
-## 5. Boundaries
+## 5. Technical choices
+
+<!--
+The technical choices this work involves, each one validated with the user.
+Made: choices already settled. Basis, exactly one of:
+- Requirement: a constraint (section 4) or a formal requirement imposes it; link it.
+- Existing architecture: the code already does it this way; name the path, or the existing ADR.
+- Easy decision: one obvious, reversible, local option; the reason in one line. A reason that needs more, or two
+  credible options, makes the choice open.
+- ADR: an open choice whose ADR is now accepted; link it.
+Open: choices still to be made, the open technical questions. Each one requires an ADR, written with the adr skill:
+"To write" until it exists, then its link. Nothing in this spec decides it; the sections it blocks say
+"depends on <question>". When its ADR is accepted, the choice moves to Made, with the basis ADR.
+List a choice when a reader could otherwise wonder: a technology, a contract shape, where something lives, an existing
+pattern deliberately followed. Routine choices that just follow the code's existing patterns are not listed.
+Bug fix: the fix approach is a choice; the root cause is not. Refactoring: the target structure is a choice.
+Write "None" in a part that has nothing.
+-->
+
+### Made
+
+| Choice | Basis | Reference |
+| ------ | ----- | --------- |
+| <what is decided> | Requirement / Existing architecture / Easy decision / ADR | <constraint or requirement; code path or ADR; one-line reason> |
+
+### Open
+
+| Question | Why it matters | Options known | Blocks | ADR |
+| -------- | -------------- | ------------- | ------ | --- |
+| <the choice to make, as a question> | <costly to reverse, shapes contracts, adds a dependency, lasting cost or security> | <A; B> | <sections, phases or stories that depend on it> | <link, or "To write"> |
+
+## 6. Boundaries
 
 <!--
 What is explicitly not included / out of scope, including related ideas the user chose to defer.
@@ -87,7 +130,7 @@ What is explicitly not included / out of scope, including related ideas the user
 
 - <out-of-scope item>
 
-## 6. Edge cases
+## 7. Edge cases
 
 <!--
 Unusual, boundary and failure situations, and the expected behaviour for each: empty, missing or invalid input,
@@ -99,7 +142,7 @@ Every expected behaviour must be verifiable.
 | --------- | ------------------ |
 | <situation> | <what must happen> |
 
-## 7. User stories
+## 8. User stories
 
 <!--
 One story per need, written for a persona from section 3, each with acceptance criteria in Given / When / Then form.
@@ -117,7 +160,7 @@ As a <persona>, I want <capability>, so that <benefit>.
 
 - **Given** <context>, **when** <action>, **then** <outcome>.
 
-## 8. Rollout
+## 9. Rollout
 
 <!--
 How the change reaches users or production. Single phase: describe it directly, without sub-sections.
@@ -137,7 +180,7 @@ Multiple phases: one sub-section per phase, in delivery order. For each phase: w
 - **Audience:** <who gets it, and how it is switched on>
 - **Exit criteria:** <verifiable condition to finish the rollout>
 
-## 9. Prerequisites
+## 10. Prerequisites
 
 <!--
 What must be true or done before work on a phase can start: other specs delivered (also listed in `links` as
@@ -154,7 +197,7 @@ Write "None" when nothing is required for a phase.
 
 - <prerequisite, or "None">
 
-## 10. User journey
+## 11. User journey
 
 <!--
 Title this section "User journey" when a user is involved, "Workflow" otherwise.
@@ -172,7 +215,7 @@ flowchart TD
   B -- no --> D[Alternative outcome]
 ```
 
-## 11. Blast radius
+## 12. Blast radius
 
 <!--
 For existing systems: the components likely to be impacted, and in what way.
