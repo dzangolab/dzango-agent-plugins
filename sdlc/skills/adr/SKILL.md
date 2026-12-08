@@ -40,7 +40,7 @@ Each ADR is an [AI-XF 0.5](https://github.com/DavidROliverBA/ai-xf-format/blob/m
 
 1. Read the spec, its linked documents (the requirements document it `specifies`, its dependencies), and the existing ADRs.
 2. Read the code in the spec's codebase scope, where the choices land.
-3. List the strong choices the spec leaves open, and propose them to the user, saying for each whether it warrants an ADR. Agree on the list before going further.
+3. List the strong choices the spec leaves open, starting from its Strong technical choices section when it has one (a spec with a source does), and propose them to the user, saying for each whether it warrants an ADR. Agree on the list before going further.
 4. For each agreed choice, one at a time: present the options with their trade-offs against the spec's constraints and the coupling each creates, and your recommendation. Use your structured question tool (e.g. `AskUserQuestion` in Claude Code) for the decision. Write the ADR as soon as the user decides, with `status: draft`, following [template.md](template.md) or the project's format exactly.
 5. Update the bundle's `index.md` and `log.md` if they exist, and run the validator if available (see the specs skill).
 6. Publish the ADRs as a pull request, as described in [Publishing in the specs skill](../specs/SKILL.md#publishing), with a branch named after the spec (e.g. `docs/<spec-id>-adrs`) and a commit such as `docs(adr): add the ADRs of <spec-id>`. The pull request's review and merge accept them.

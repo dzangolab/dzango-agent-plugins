@@ -68,7 +68,10 @@ Listed in the order they're used:
 - `bug`: interviews the user to turn a vague bug report into a single bug report document: what goes wrong for exactly one bug, from the point of view of the people who use the product.[^bug]
   - The document is AI-XF 0.5 markdown, a superset of OKF 0.2, of type `Bug report`, shown under its title: intent, context, personas affected, steps to reproduce, expected and actual behaviour, where it happens, frequency and impact, screenshots and recordings, and open questions.
   - Like `feature`, it is drafted live, written as by a non-technical product manager, and names no suspected cause: finding the cause is the spec's job.
-- `specs`: interviews the user to turn a messy request into a single technical spec for exactly one feature, bug fix or refactoring.[^specs]
+- `specs`: writes a single technical spec for exactly one feature, bug fix or refactoring.[^specs]
+  - Run without details, it first asks the kind (feature, bug report, refactoring request) and the source document, if any.
+  - With a source (functional requirements from `feature` or a 12deg productkb feature, a bug report, a refactoring request), the spec links it and adds only the technical side: the technical behaviour for each acceptance criterion, constraints, interfaces and data, technical edge cases, permissions and other qualities, delivery per stage, the strong technical choices for `adr`, and a coverage check. It never restates the source.
+  - Without a source, it interviews the user to turn a messy request into a self-contained spec.
   - The spec is AI-XF 0.5 markdown, a superset of OKF 0.2, of type `Technical specs`. The line under its title shows the document type and the subject type: `**Technical specs** · **Feature**`, `**Bug fix**` or `**Refactoring**`. The design, the test plan and the implementation plan show theirs the same way.
   - The skill first settles the codebase scope (a single repo, an app in a monorepo, or several repos) and the folder the specs live in.
   - A spec written from a requirements document is named after it, as `<feature-id>-spec.md`, so that the two files never share a name, and links to it as `specifies`, in its frontmatter and its body.
