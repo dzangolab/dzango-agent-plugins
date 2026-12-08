@@ -1,6 +1,6 @@
 ---
 name: adr
-description: Turn a given technical spec (a single markdown file, such as one written by the specs skill) into the architecture decision records (ADRs) for its strong technical choices - one per decision, each with at least two workable options, their trade-offs, a recommendation and the user's decision (AI-XF 0.5 markdown, a superset of OKF 0.2). Follows the project's ADR convention when it has one. Use when the user asks for ADRs, architecture decisions or the technical choices of a spec, or invokes the adr skill directly (e.g. /sdlc:adr in Claude Code).
+description: Turn a given technical spec (a single markdown file, such as one written by the specs skill) into the architecture decision records (ADRs) for its strong technical choices - one per decision, each with at least two workable options, their trade-offs, a recommendation and the user's decision (AI-XF 0.6.2 markdown, a superset of OKF 0.3). Follows the project's ADR convention when it has one. Use when the user asks for ADRs, architecture decisions or the technical choices of a spec, or invokes the adr skill directly (e.g. /sdlc:adr in Claude Code).
 ---
 
 # ADR
@@ -29,12 +29,12 @@ Never decide for the user: propose options and a recommendation, and record only
 
 ## AI-XF format
 
-Each ADR is an [AI-XF 0.5](https://github.com/DavidROliverBA/ai-xf-format/blob/main/SPEC.md) concept at Level 2, following the [AI-XF format section of the specs skill](../specs/SKILL.md#ai-xf-format), with:
+Each ADR is an [AI-XF 0.6.2](https://github.com/DavidROliverBA/ai-xf-format/blob/v0.6.2/SPEC.md) concept at Level 2, following the [AI-XF format section of the specs skill](../specs/SKILL.md#ai-xf-format), with:
 
 - `type: ADR`, shown as `**ADR**` on the line under the title;
 - `id` and filename stem `adr-<slug>`, or the project's numbering;
 - a `references` link to the spec's `id` when it is in the same bundle (mirrored by the body link in Context), or a `sources` entry otherwise;
-- `status: draft` means proposed, `stable` (set on merge) accepted, and `deprecated` with a `superseded-by` link superseded.
+- `status: draft` means proposed, `stable` (set on merge) accepted, and `deprecated` with a `superseded-by` link and `superseded_by` superseded.
 
 ## Process
 

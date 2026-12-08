@@ -1,6 +1,6 @@
 # ADR template
 
-Use this when the project has no ADR format of its own: one file per decision, named `adr-<slug>.md`. Start with the header line under the title. Section guidance is in the HTML comments; remove the comments in the final document. The frontmatter follows the [AI-XF format section of the specs skill](../specs/SKILL.md#ai-xf-format), so `status: draft` means proposed, `stable` (set on merge) means accepted, and `deprecated` with a `superseded-by` link means superseded. An accepted ADR isn't rewritten: a change of decision gets a new ADR that supersedes it.
+Use this when the project has no ADR format of its own: one file per decision, named `adr-<slug>.md`. Start with the header line under the title. Section guidance is in the HTML comments; remove the comments in the final document. The frontmatter follows the [AI-XF format section of the specs skill](../specs/SKILL.md#ai-xf-format), so `status: draft` means proposed, `stable` (set on merge) means accepted, and `deprecated` with a `superseded-by` link and `superseded_by` means superseded. An accepted ADR isn't rewritten: a change of decision gets a new ADR that supersedes it.
 
 ````markdown
 ---

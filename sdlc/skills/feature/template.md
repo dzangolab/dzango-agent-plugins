@@ -22,7 +22,7 @@ links:
 media:
   - hash: sha256:<hex>
     title: <caption>
-    uri: <path in the bundle, or absolute URL>
+    uri: <path in the bundle, starting with /, or absolute URL>
 sources:
   - id: <short-id>
     resource: <URL or path>
@@ -97,7 +97,7 @@ Write "None" when the user confirms there are no examples.
 - **Take from it:** <what this feature should do the same way>
 - **Not this:** <what this feature should not copy, or "Nothing noted">
 
-![<caption>](<path in the bundle>)
+![<caption>](<path in the bundle, starting with />)
 
 *<caption: what it shows and why it matters>*
 
@@ -208,7 +208,7 @@ They illustrate the intent: the acceptance criteria, not the visuals, say what t
 Write "None" when the user confirms there are none.
 -->
 
-![<caption>](<path in the bundle>)
+![<caption>](<path in the bundle, starting with />)
 
 *<caption: what it shows and why it matters>*
 

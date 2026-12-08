@@ -18,7 +18,7 @@ links:
 media:
   - hash: sha256:<hex>
     title: <caption>
-    uri: <path in the bundle, or absolute URL>
+    uri: <path in the bundle, starting with /, or absolute URL>
 sources:
   - id: <short-id>
     resource: <URL or path>
@@ -116,7 +116,7 @@ The visuals the user supplied, each with a caption saying what it shows.
 Write "None" when the user confirms there are none.
 -->
 
-![<caption>](<path in the bundle>)
+![<caption>](<path in the bundle, starting with />)
 
 *<caption: what it shows>*
 

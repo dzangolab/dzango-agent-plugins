@@ -1,11 +1,11 @@
 ---
 name: bug
-description: Interview the user to turn a vague bug report into a single bug report document - what goes wrong for exactly one bug, from the point of view of the people who use the product (AI-XF 0.5 markdown, a superset of OKF 0.2) - written in a non-technical product manager's voice, with no technical assumption, with steps to reproduce, expected and actual behaviour, who is affected and how badly, and the user's screenshots and recordings. The document is drafted live as the interview goes, so the user can follow it. Use when the user asks to write, draft, create, or refine a bug report, or invokes the bug skill directly (e.g. /sdlc:bug in Claude Code). Not for features or refactorings.
+description: Interview the user to turn a vague bug report into a single bug report document - what goes wrong for exactly one bug, from the point of view of the people who use the product (AI-XF 0.6.2 markdown, a superset of OKF 0.3) - written in a non-technical product manager's voice, with no technical assumption, with steps to reproduce, expected and actual behaviour, who is affected and how badly, and the user's screenshots and recordings. The document is drafted live as the interview goes, so the user can follow it. Use when the user asks to write, draft, create, or refine a bug report, or invokes the bug skill directly (e.g. /sdlc:bug in Claude Code). Not for features or refactorings.
 ---
 
 # Bug
 
-Produce one bug report, in markdown conforming to AI-XF 0.5 (see [AI-XF format](#ai-xf-format)), that says what goes wrong for one bug, from the point of view of the people who use the product: what they do, what they expect, what they get instead, and what it costs them. It is the input of the technical spec written next with the [specs skill](../specs/SKILL.md), which finds the cause and the fix.
+Produce one bug report, in markdown conforming to AI-XF 0.6.2 (see [AI-XF format](#ai-xf-format)), that says what goes wrong for one bug, from the point of view of the people who use the product: what they do, what they expect, what they get instead, and what it costs them. It is the input of the technical spec written next with the [specs skill](../specs/SKILL.md), which finds the cause and the fix.
 
 The user's report will be vague: "it doesn't work", a screenshot, a support ticket. Your first job is to **ask questions and clarify what happens**, not to write. Never assume: every fact, choice and inference that ends up in the document must be validated by the user.
 
@@ -34,13 +34,13 @@ Settle the folder as the [feature skill](../feature/SKILL.md#document-location) 
 
 ## AI-XF format
 
-The document is an [AI-XF 0.5](https://github.com/DavidROliverBA/ai-xf-format/blob/main/SPEC.md) concept, conforming at **Level 2 (AI-XF Full)**, with the same frontmatter, bundle files, timestamps, actors, links, footnotes, tombstones and validation rules as the specs skill: see the [AI-XF format section of the specs skill](../specs/SKILL.md#ai-xf-format), and [template.md](template.md) for the exact layout. The differences:
+The document is an [AI-XF 0.6.2](https://github.com/DavidROliverBA/ai-xf-format/blob/v0.6.2/SPEC.md) concept, conforming at **Level 2 (AI-XF Full)**, with the same frontmatter, bundle files, timestamps, actors, links, footnotes, tombstones and validation rules as the specs skill: see the [AI-XF format section of the specs skill](../specs/SKILL.md#ai-xf-format), and [template.md](template.md) for the exact layout. The differences:
 
 | Key | Value |
 | --- | --- |
 | `id` | `bug-<slug>`, same as the filename stem; unique in the bundle, never changed once assigned. |
 | `links` | Typed edges to related documents in the bundle: e.g. `references` the feature document whose behaviour the bug breaks, `relates-to` a separate bug report split off from this one. |
-| `media` | One entry per screenshot, screen capture or other image in the document: `uri` (required: bundle path or URL), `hash` (`sha256:<hex>`, for files in the bundle) and `title` (its caption). |
+| `media` | One entry per screenshot, screen capture or other image in the document: `uri` (required: `/`-prefixed bundle path or URL), `hash` (`sha256:<hex>`, for files in the bundle) and `title` (its caption). |
 | `sources` | Support tickets, messages, recordings, logs given by the user, user documentation. |
 | `type` | Always `Bug report`, shown as `**Bug report**` on the line under the title. The document always describes a bug, so it has no subject type. |
 

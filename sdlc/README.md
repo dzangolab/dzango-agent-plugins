@@ -1,8 +1,8 @@
 ---
 description: Agent skills for the software development life cycle (functional requirements, bug reports, technical specs, ADRs, designs, test plans, implementation plans), for Claude Code and other agents.
 generated:
-  at: 2026-11-01T12:24:42Z
-  by: claude-code/2.1.316
+  at: 2026-12-08T06:35:37Z
+  by: claude-code/2.1.339
 id: sdlc-plugin
 links:
   - note: A plugin served from the dzango-agent-plugins marketplace
@@ -60,13 +60,13 @@ Agent skills for the software development life cycle (functional requirements, b
 Listed in the order they're used:
 
 - `feature`: interviews the user to turn a vague feature request into a single feature document: the product requirements for exactly one feature.[^feature]
-  - The document is AI-XF 0.5 markdown, a superset of OKF 0.2, of type `Functional requirements`, shown under its title: intent, context, personas, outcomes, boundaries, rollout stages, deliverables, acceptance criteria (grouped by stage), the user's screenshots, mockups and prototypes, and the open questions no single section can answer.
+  - The document is AI-XF 0.6.2 markdown, a superset of OKF 0.3, of type `Functional requirements`, shown under its title: intent, context, personas, outcomes, boundaries, rollout stages, deliverables, acceptance criteria (grouped by stage), the user's screenshots, mockups and prototypes, and the open questions no single section can answer.
   - The document is drafted as the interview goes: it is created once the feature is framed and updated after each confirmed answer, so the user can follow it in a markdown preview.
   - It is written as by a non-technical product manager, with no technical assumption, and it adds nothing the user didn't confirm.
   - It is checked against the similar or related features the app already has, to avoid unintended redundancy and to match their patterns, and it asks for examples of similar features in other apps, with their screenshots, screen captures and links.
   - A feature can be split into sub-features, each delivering a stage of its rollout and linked to it as `part-of`: the feature is done when all its sub-features are done. Anything outside the feature is offered a separate feature document. Bug fixes get their own document, a bug report, written with `bug`; refactorings are left to `specs`.
 - `bug`: interviews the user to turn a vague bug report into a single bug report document: what goes wrong for exactly one bug, from the point of view of the people who use the product.[^bug]
-  - The document is AI-XF 0.5 markdown, a superset of OKF 0.2, of type `Bug report`, shown under its title: intent, context, personas affected, steps to reproduce, expected and actual behaviour, where it happens, frequency and impact, screenshots and recordings, and open questions.
+  - The document is AI-XF 0.6.2 markdown, a superset of OKF 0.3, of type `Bug report`, shown under its title: intent, context, personas affected, steps to reproduce, expected and actual behaviour, where it happens, frequency and impact, screenshots and recordings, and open questions.
   - Like `feature`, it is drafted live, written as by a non-technical product manager, and names no suspected cause: finding the cause is the spec's job.
 - `specs`: writes a single technical spec for exactly one feature, bug fix or refactoring.[^specs]
   - Run without details, it first asks the kind (feature, bug report, refactoring request) and the source document, if any.
@@ -74,7 +74,7 @@ Listed in the order they're used:
   - Without a source, it interviews the user to turn a messy request into a self-contained spec.
   - `/sdlc:specs review` critically reviews a spec against its source (or, without one, against its own requirements) and writes each gap into the spec as a numbered note; `/sdlc:specs resolve` goes through those gaps with the user, one by one, fixing the spec, sending product questions back to the source, or turning a choice into an open one for an ADR.
   - Every spec opens with what the work delivers (releases and their version bump, new packages or services, migrations, configuration, feature flags, documentation), and clarifies the technical choices: those already made, each with its basis (a requirement, the existing architecture, an easy decision, an accepted ADR), and those still open, each of which requires an ADR, written with `adr`.
-  - The spec is AI-XF 0.5 markdown, a superset of OKF 0.2, of type `Technical specs`. The line under its title shows the document type and the subject type: `**Technical specs** · **Feature**`, `**Bug fix**` or `**Refactoring**`. The design, the test plan and the implementation plan show theirs the same way.
+  - The spec is AI-XF 0.6.2 markdown, a superset of OKF 0.3, of type `Technical specs`. The line under its title shows the document type and the subject type: `**Technical specs** · **Feature**`, `**Bug fix**` or `**Refactoring**`. The design, the test plan and the implementation plan show theirs the same way.
   - The skill first settles the codebase scope (a single repo, an app in a monorepo, or several repos) and the folder the specs live in.
   - A spec written from a requirements document is named after it, as `<feature-id>-spec.md`, so that the two files never share a name, and links to it as `specifies`, in its frontmatter and its body.
 - `adr`: turns a given spec into the ADRs (architecture decision records) for its open technical choices, one per choice.[^adr]
@@ -99,6 +99,8 @@ Listed in the order they're used:
   - A spec that isn't suitable is sent back to `specs`, on the user's go-ahead.
 
 All seven skills publish their document as a draft in a pull request, and stop there. The pull request's review and merge approve it: on merge, the [okf-approve](https://github.com/dzangolab/okf-actions/tree/main/approve) GitHub Action, run by the repository that contains the documents, marks them `stable` and records who vouched for them, following the repository's rules.[^specs]
+
+All seven write [AI-XF 0.6.2](https://github.com/DavidROliverBA/ai-xf-format/blob/v0.6.2/SPEC.md), a superset of [OKF 0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md); sdlc 0.20.0 and earlier wrote AI-XF 0.5, a superset of OKF 0.2.[^specs][^plugin] With OKF 0.3, a path that doesn't start with `/` resolves from the folder of its file, never from the bundle root; the root `index.md` carries the bundle metadata (`okf_version: "0.3"`, `title`, `description`); and a deprecated document names its successor in `superseded_by` too. A bundle on an earlier version is offered an upgrade, made only on the user's go-ahead.[^specs]
 
 ## Usage
 
