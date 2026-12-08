@@ -151,7 +151,7 @@ The design doesn't write ADRs or test feasibility: those belong to the [`plan` s
 
 ## AI-XF format
 
-The design uses the same document format as the specs: an [AI-XF 0.5](https://github.com/DavidROliverBA/ai-xf-format/blob/main/SPEC.md) concept at Level 2 (and therefore an OKF 0.2 concept). Follow the [AI-XF format section of the specs skill](../specs/SKILL.md#ai-xf-format) for frontmatter rules, timestamps, actors, footnotes, links, reserved file names, bundle files and validation, with these differences:
+The design uses the same document format as the specs: an [AI-XF 0.6.2](https://github.com/DavidROliverBA/ai-xf-format/blob/v0.6.2/SPEC.md) concept at Level 2 (and therefore an OKF 0.3 concept). Follow the [AI-XF format section of the specs skill](../specs/SKILL.md#ai-xf-format) for frontmatter rules, timestamps, actors, footnotes, links, reserved file names, bundle files and validation, with these differences:
 
 - `type: Design`.
 - `id` and filename stem: `<spec-id>-design` (e.g. `feature-csv-export-design`); for a spec without an `id`, use its filename stem.

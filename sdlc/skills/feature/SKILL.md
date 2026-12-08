@@ -1,11 +1,11 @@
 ---
 name: feature
-description: Interview the user to turn a vague, succinct feature request into a single feature document - the product requirements for exactly one feature (AI-XF 0.5 markdown, a superset of OKF 0.2) - written in a non-technical product manager's voice, with no technical assumption, checked against the similar or related features the app already has, informed by the examples of similar features in other apps, and illustrated with the user's screenshots, mockups and prototypes. The document is drafted live as the interview goes, so the user can follow it. Use when the user asks to write, draft, create, or refine a feature document, a PRD, product requirements, a product brief or functional requirements for a feature, or invokes the feature skill directly (e.g. /sdlc:feature in Claude Code). Not for bug fixes or refactorings.
+description: Interview the user to turn a vague, succinct feature request into a single feature document - the product requirements for exactly one feature (AI-XF 0.6.2 markdown, a superset of OKF 0.3) - written in a non-technical product manager's voice, with no technical assumption, checked against the similar or related features the app already has, informed by the examples of similar features in other apps, and illustrated with the user's screenshots, mockups and prototypes. The document is drafted live as the interview goes, so the user can follow it. Use when the user asks to write, draft, create, or refine a feature document, a PRD, product requirements, a product brief or functional requirements for a feature, or invokes the feature skill directly (e.g. /sdlc:feature in Claude Code). Not for bug fixes or refactorings.
 ---
 
 # Feature
 
-Produce one feature document, in markdown conforming to AI-XF 0.5 (see [AI-XF format](#ai-xf-format)), that gives the product requirements for one feature from the point of view of the people who use the product. The document says what the feature must let people do and why. It is the input of the technical spec written next with the [specs skill](../specs/SKILL.md).
+Produce one feature document, in markdown conforming to AI-XF 0.6.2 (see [AI-XF format](#ai-xf-format)), that gives the product requirements for one feature from the point of view of the people who use the product. The document says what the feature must let people do and why. It is the input of the technical spec written next with the [specs skill](../specs/SKILL.md).
 
 The user's prompt will be vague and too succinct. Your first job is to **ask questions and clarify intent**, not to write. Never assume: every fact, choice and inference that ends up in the document must be validated by the user.
 
@@ -95,7 +95,7 @@ Ask the user, once the feature is framed, whether they wish to add:
 
 Then:
 
-1. **Screenshots given as files are included in the document.** Propose where to store them in the bundle and confirm it with the user: follow the bundle's convention when it has one, otherwise a folder named after the document's `id`, next to it (e.g. `features/feature-csv-export/current-list.png`). Copy them there with short, descriptive names, show each one as an image with a caption (in section 9, or with its example in section 2), and list it in `media` with its bundle path as `uri`, its caption as `title`, and its `hash` (`sha256:` followed by the output of `shasum -a 256 <file>`).
+1. **Screenshots given as files are included in the document.** Propose where to store them in the bundle and confirm it with the user: follow the bundle's convention when it has one, otherwise a folder named after the document's `id`, next to it (e.g. `features/feature-csv-export/current-list.png`). Copy them there with short, descriptive names, show each one as an image with a caption (in section 9, or with its example in section 2), and list it in `media` with its `/`-prefixed bundle path as `uri` (e.g. `/features/feature-csv-export/current-list.png`), the same path as in the image link, its caption as `title`, and its `hash` (`sha256:` followed by the output of `shasum -a 256 <file>`).
 2. **Screenshots hosted elsewhere are linked** in section 9, with a caption, and listed in `media` with their URL as `uri`.
 3. **Mockups and prototypes are linked** in section 9, with a line on what each shows, and listed in `sources`.
 4. Ask the user what each visual shows and why it matters, rather than describing it yourself; describe what you see only as a proposal to confirm. A visual that shows more than the agreed feature doesn't widen it: what it shows beyond the feature is a side issue.
@@ -130,13 +130,13 @@ The document goes in the agreed folder as `feature-<slug>.md`, unless the folder
 
 ## AI-XF format
 
-The document is an [AI-XF 0.5](https://github.com/DavidROliverBA/ai-xf-format/blob/main/SPEC.md) concept, conforming at **Level 2 (AI-XF Full)**, with the same frontmatter, bundle files, timestamps, actors, links, footnotes, tombstones and validation rules as the specs skill: see the [AI-XF format section of the specs skill](../specs/SKILL.md#ai-xf-format), and [template.md](template.md) for the exact layout. The differences:
+The document is an [AI-XF 0.6.2](https://github.com/DavidROliverBA/ai-xf-format/blob/v0.6.2/SPEC.md) concept, conforming at **Level 2 (AI-XF Full)**, with the same frontmatter, bundle files, timestamps, actors, links, footnotes, tombstones and validation rules as the specs skill: see the [AI-XF format section of the specs skill](../specs/SKILL.md#ai-xf-format), and [template.md](template.md) for the exact layout. The differences:
 
 | Key | Value |
 | --- | --- |
 | `id` | `feature-<slug>`, same as the filename stem; unique in the bundle, never changed once assigned. |
 | `links` | Typed edges to related documents in the bundle: for a sub-feature, `part-of` its parent (see [Sub-features](#sub-features)); otherwise e.g. `relates-to` a separate feature document split off from this one, `references` an existing feature's document it follows the pattern of, `supersedes` a feature document it replaces. |
-| `media` | One entry per screenshot, screen capture or other image in the document: `uri` (required: bundle path or URL), `hash` (`sha256:<hex>`, for files in the bundle) and `title` (its caption). |
+| `media` | One entry per screenshot, screen capture or other image in the document: `uri` (required: `/`-prefixed bundle path or URL), `hash` (`sha256:<hex>`, for files in the bundle) and `title` (its caption). |
 | `sources` | Requests, interviews, support tickets, mockups, prototypes, links to similar features in other apps, user documentation. |
 | `type` | Always `Functional requirements`, shown as `**Functional requirements**` on the line under the title. The document always describes a feature, so it has no subject type. |
 
@@ -221,4 +221,4 @@ Before presenting the draft, check that:
 - [ ] A non-technical reader understands every sentence.
 - [ ] The document is in the location the user confirmed.
 - [ ] The document is `status: draft`, with no new `verified` entry: only the merge of its pull request makes it `stable`.
-- [ ] AI-XF Level 2: frontmatter is parseable YAML with `type: Functional requirements` and a unique, well-formed `id`; `generated` is present; every `links` entry has `rel` and a resolvable `to`, mirrored by a body link; every `media` entry has a `uri`; timestamps have a UTC offset; footnotes match `sources[].id`; the filename isn't `index.md` or `log.md`; the bundle has `manifest.ai-xf.yaml`.
+- [ ] AI-XF Level 2: frontmatter is parseable YAML, with no key written twice, with `type: Functional requirements` and a unique, well-formed `id`; `generated` is present; every `links` entry has `rel` and a resolvable `to`, mirrored by a body link; every `media` entry has a `uri`; timestamps have a UTC offset; footnotes match `sources[].id`; the filename isn't `index.md` or `log.md`; the bundle has `manifest.ai-xf.yaml`, and its root `index.md`, if any, declares `okf_version: "0.3"`.

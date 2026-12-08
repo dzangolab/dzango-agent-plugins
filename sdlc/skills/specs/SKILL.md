@@ -1,11 +1,11 @@
 ---
 name: specs
-description: Write a single high-quality technical spec document (AI-XF 0.5 markdown, a superset of OKF 0.2) for exactly one feature, bug fix, or refactoring. Starts by asking the kind (feature, bug report, refactoring request) and the source document, if any. With a source (e.g. functional requirements from the feature skill or a 12deg productkb feature, a bug report, a refactoring request), the spec links it and adds only the technical aspects, without repeating it; without one, it interviews the user to turn a messy, ambiguous request into a self-contained spec. Use when the user asks to write, draft, create, or refine a spec, technical spec, specification, or requirements for a change, or invokes the specs skill directly (e.g. /sdlc:specs in Claude Code).
+description: Write a single high-quality technical spec document (AI-XF 0.6.2 markdown, a superset of OKF 0.3) for exactly one feature, bug fix, or refactoring. Starts by asking the kind (feature, bug report, refactoring request) and the source document, if any. With a source (e.g. functional requirements from the feature skill or a 12deg productkb feature, a bug report, a refactoring request), the spec links it and adds only the technical aspects, without repeating it; without one, it interviews the user to turn a messy, ambiguous request into a self-contained spec. Use when the user asks to write, draft, create, or refine a spec, technical spec, specification, or requirements for a change, or invokes the specs skill directly (e.g. /sdlc:specs in Claude Code).
 ---
 
 # Specs
 
-Produce one technical spec document, in markdown conforming to AI-XF 0.5 (see [AI-XF format](#ai-xf-format)), that makes the next SDLC steps (design, test plan, implementation plan, implementation) easy and reliable. The spec:
+Produce one technical spec document, in markdown conforming to AI-XF 0.6.2 (see [AI-XF format](#ai-xf-format)), that makes the next SDLC steps (design, test plan, implementation plan, implementation) easy and reliable. The spec:
 
 - states what the work delivers, concretely, up front: the releases, new packages or services, migrations, configuration, feature flags and documentation it produces (see [Deliverables](#deliverables));
 - clarifies the technical choices, made and open, so the next steps don't decide them again (see [Technical choices](#technical-choices)).
@@ -103,45 +103,47 @@ With a source, the spec location is the source's folder: confirm it with the use
 
 ## AI-XF format
 
-The spec is an [AI-XF 0.5](https://github.com/DavidROliverBA/ai-xf-format/blob/main/SPEC.md) concept, conforming at **Level 2 (AI-XF Full)**. AI-XF is a strict superset of [OKF 0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md), so the spec is also a valid OKF concept: a UTF-8 markdown file with a YAML frontmatter block (opened and closed by `---`), followed by the body. The spec folder is the AI-XF bundle; when it declares a later AI-XF version or has an `AGENTS.md` with its own conventions, follow them. See [template.md](template.md), or [template-source.md](template-source.md) for a spec with a source, for the exact layout.
+The spec is an [AI-XF 0.6.2](https://github.com/DavidROliverBA/ai-xf-format/blob/v0.6.2/SPEC.md) concept, conforming at **Level 2 (AI-XF Full)**. AI-XF is a strict superset of [OKF 0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), so the spec is also a valid OKF concept: a UTF-8 markdown file with a YAML frontmatter block (opened and closed by `---`), followed by the body. The spec folder is the AI-XF bundle; when it declares a later AI-XF version or has an `AGENTS.md` with its own conventions, follow them. When it targets an earlier version (`ai-xf` older than `"0.6.2"` in `manifest.ai-xf.yaml`, or `okf_version` older than `"0.3"` or missing in the root `index.md`), propose bringing it up to AI-XF 0.6.2, and do it only on the user's go-ahead, in the same pull request: first rewrite each path in the bundle's links, `sources` and `media` that resolves only from the bundle root as a `/`-prefixed path (OKF 0.3 drops the bundle-root fallback), then set `okf_version: "0.3"` and the bundle metadata in the root `index.md`, then `ai-xf: "0.6.2"` in the manifest, with a `log.md` entry for this bundle-wide change. If the user declines, keep the bundle's version and its rules. See [template.md](template.md), or [template-source.md](template-source.md) for a spec with a source, for the exact layout.
 
 Frontmatter (keys in alphabetical order):
 
 | Key | Required | Value |
 | --- | --- | --- |
 | `description` | Recommended | One-line summary of the intent. |
-| `generated` | Yes (trust field, satisfies Level 2) | `by: <agent>/<version>`, the agent writing the spec and its version (e.g. `claude-code/2.1.314` from `claude --version`), `at: <ISO 8601 datetime>`. |
+| `generated` | Yes (trust field, satisfies Level 2) | `by: <agent>/<version>`, the agent writing the spec and its version (e.g. `claude-code/2.1.314` from `claude --version`), `at: <ISO 8601 datetime>`, always present: without it no verification counts. Move `at` on every change in meaning, never for a format, whitespace or link-repair edit. |
 | `id` | Yes (Level 1) | Lowercase, words separated by `-`, no `/`, unique in the bundle; same as the filename stem (`<type>-<slug>`, or `<requirements-id>-spec` for a spec written from a source document), unless the bundle has its own `id` rule. Never change it once assigned, even if the file is renamed or moved. |
 | `links` | When related documents exist | Typed edges `{rel, to, note}`; `to` is the target's `id`. Typical `rel`: `depends-on`, `references`, `relates-to` (e.g. a side issue split into its own spec), `specifies`, `supersedes`. A spec written from a source document always has a `specifies` link to it, mirrored under the title (see [template-source.md](template-source.md)): the spec says how that document's requirements are built. |
 | `sources` | When there are sources | List of `{id, resource, title}`; `resource` is required (absolute URL, `/`-prefixed bundle path, or relative path). Use for functional requirements, issues, similar features in other apps, screenshots, logs. |
 | `status` | Yes | `draft` until its pull request is merged (see [Publishing](#publishing)); `stable` after; `deprecated` for a tombstone. |
+| `superseded_by` | Only on a tombstone with a successor | The successor's path (`/`-prefixed from the bundle root), naming the same spec as its `superseded-by` or `merged-into` link: OKF readers follow this field. |
 | `tags` | Yes | The subject type first (`feature`, `bug-fix` or `refactoring`, as on the line under the title), then short strings: area, module, product. |
 | `title` | Recommended | The spec title, identical to the H1. |
 | `type` | **Required** (Level 0) | Always `Technical specs`. The line under the title shows it with the subject type: `**Technical specs** · **Feature**`, `**Bug fix**` or `**Refactoring**`. |
-| `verified` | Added on merge, never by you | One entry per reviewer who approved the pull request, or for the person who merged it when nobody did: `- at: <ISO 8601 datetime>`, `by: human:<GitHub login>`. |
+| `verified` | Added on merge, never by you | One entry per reviewer who approved the pull request, or for the person who merged it when nobody did: `- at: <ISO 8601 datetime>`, `by: human:<GitHub login>`. Only entries at or after `generated.at` count; earlier ones stay as history. |
 
 Rules to respect:
 
+- The frontmatter is YAML 1.2: never write a key twice, and quote values that would read as numbers or booleans. A key of your own, when none of the above fits, is named `x-<producer>-<name>`.
 - All timestamps include an explicit UTC offset (e.g. `2026-10-29T14:05:00+01:00`); get them from `date -Iseconds`.
 - Actors: `<producer>/<version>` for tools, `human:<id>` for people. Only the pull request's approval or merge is attested with `human:`, never the author's go-ahead to publish.
 - Every footnote in the body (`[^id]`) matches a `sources[].id`, and every source cited in the body has an `id`.
-- Every `links` entry targets a spec that exists in the bundle, and is mirrored by at least one plain markdown link to the same spec in the body (usually in Context). Body links to other specs use `/`-prefixed paths from the bundle root; other links use absolute URLs or relative paths.
+- Every `links` entry targets a spec that exists in the bundle, and is mirrored by at least one plain markdown link to the same spec in the body (usually in Context); `[[wikilinks]]` are not links. Body links to other specs use `/`-prefixed paths from the bundle root; other links use absolute URLs or relative paths. A path not starting with `/` resolves from the folder of the file it is in, never from the bundle root, and a space or other reserved character in it is percent-encoded (`my%20file.md`).
 - The file must never be named `index.md` or `log.md` (reserved).
-- Tombstones: never delete a spec. A replaced or retired spec gets `status: deprecated`, a `superseded-by` or `merged-into` link to its successor if any (mirrored in the body), and a `Deprecation` or `Merge` entry in `log.md`.
+- Tombstones: never delete a spec. A replaced or retired spec gets `status: deprecated`, a `superseded-by` or `merged-into` link to its successor if any (mirrored in the body) together with `superseded_by`, and a `Deprecation` or `Merge` entry in `log.md`.
 
 Bundle files at the spec folder root:
 
-- `manifest.ai-xf.yaml` (required for Level 1): `ai-xf: "0.5"`, `name: <bundle-name>`, `conformance: 2`. If it is missing, propose creating it and confirm the name with the user.
-- `index.md`: headed sections of list entries linking to each spec with its description; no frontmatter except an optional `okf_version: "0.2"`.
-- `log.md`: `## YYYY-MM-DD` headings, newest first; prose entries starting with one of the bold leading words `Initialization`, `Creation`, `Update`, `Merge`, `Split`, `Deprecation`, `Contradiction`, `Resolution`, `Gap`. Read existing entries and add to them; never regenerate the log. Log lifecycle events only, so the log stays short:
+- `manifest.ai-xf.yaml` (required for Level 1): `ai-xf: "0.6.2"`, `name: <bundle-name>`, `conformance: 2`. If it is missing, propose creating it and confirm the name with the user. Keep its other keys; a `description` there repeats the root `index.md`'s.
+- `index.md`: headed sections of list entries linking to each spec with its description. The root `index.md` carries the bundle metadata as frontmatter and nothing else: `okf_version: "0.3"` (it also says how paths resolve), `title`, `description` (the one sentence an agent reads to choose this bundle), and `license` when the bundle has one; keep any existing values. An `index.md` in a sub-folder has no frontmatter.
+- `log.md`: no frontmatter; `## YYYY-MM-DD` headings, newest first; prose entries starting with one of the bold leading words `Initialization`, `Creation`, `Update`, `Merge`, `Split`, `Deprecation`, `Contradiction`, `Resolution`, `Gap`. Read existing entries and add to them; never regenerate the log. Log lifecycle events only, so the log stays short:
   - add an entry for a spec's creation (with its status), its approval on merge (`draft` → `stable`, written by okf-approve, not by you), a split, a merge, a deprecation, a contradiction or resolution between stable specs, a gap, or a bundle-wide change (e.g. a folder reorganization);
   - never log edits to a `draft` spec: git history covers them;
   - use `Update` only for a change to a `stable` spec;
   - write one entry per spec per event, combining the changes made in the same session;
-  - if the log still grows too long, split it by folder (each folder gets its own `log.md`, the root one keeps the bundle-wide events) rather than archiving it: any other `.md` file would count as a concept.
+  - if the log still grows too long, split it by folder (each folder gets its own `log.md`, the root one keeps the bundle-wide events) rather than archiving it: an archive `.md` file isn't a reserved file, so it would be read as a concept, or warned about when it has no `type`.
 - If `index.md` or `log.md` don't exist, ask the user whether to create them.
 
-Validation: if the user has the AI-XF validator (`tools/ai-xf-validate.py` from the AI-XF repo, Python 3.9+), ask for its path and run `python3 <path>/ai-xf-validate.py <bundle-dir> --level 2`; exit code 0 means pass. Don't download and run it without the user's go-ahead.
+Validation: if the user has the AI-XF validator (`tools/ai-xf-validate.py` from the AI-XF repo, Python 3.9+), ask for its path, check with `python3 <path>/ai-xf-validate.py --version` that it checks AI-XF 0.6.2 or later (an older one doesn't know the OKF 0.3 path rules: tell the user and don't trust its link findings), and run `python3 <path>/ai-xf-validate.py <bundle-dir> --level 2`; exit code 0 means pass. Don't download and run it without the user's go-ahead.
 
 ## Process
 
@@ -248,4 +250,4 @@ Before presenting the draft, check that:
 - [ ] No unjustified coupling between components: every dependency the spec introduces or relies on has a reason the user validated.
 - [ ] No implementation plan, task list or code.
 - [ ] Nothing in the spec is an unvalidated assumption.
-- [ ] AI-XF Level 2: frontmatter is parseable YAML with `type: Technical specs` and a unique, well-formed `id`; the line under the title gives the document type and the subject type, the latter also the first tag; a spec written from a requirements document has a `specifies` link to it, mirrored under the title; `generated` is present; every `links` entry has `rel` and a resolvable `to`, mirrored by a body link; timestamps have a UTC offset; footnotes match `sources[].id`; the filename isn't `index.md` or `log.md`; the bundle has `manifest.ai-xf.yaml`.
+- [ ] AI-XF Level 2: frontmatter is parseable YAML, with no key written twice, with `type: Technical specs` and a unique, well-formed `id`; the line under the title gives the document type and the subject type, the latter also the first tag; a spec written from a requirements document has a `specifies` link to it, mirrored under the title; `generated` is present; every `links` entry has `rel` and a resolvable `to`, mirrored by a body link; timestamps have a UTC offset; footnotes match `sources[].id`; the filename isn't `index.md` or `log.md`; the bundle has `manifest.ai-xf.yaml`, and its root `index.md`, if any, declares `okf_version: "0.3"`.
