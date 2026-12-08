@@ -72,6 +72,7 @@ Listed in the order they're used:
   - Run without details, it first asks the kind (feature, bug report, refactoring request) and the source document, if any.
   - With a source (functional requirements from `feature` or a 12deg productkb feature, a bug report, a refactoring request), the spec links it and adds only the technical side: the technical behaviour for each acceptance criterion, constraints, interfaces and data, technical edge cases, permissions and other qualities, delivery per stage, the technical choices, and a coverage check. It never restates the source.
   - Without a source, it interviews the user to turn a messy request into a self-contained spec.
+  - `/sdlc:specs review` critically reviews a spec against its source (or, without one, against its own requirements) and writes each gap into the spec as a numbered note; `/sdlc:specs resolve` goes through those gaps with the user, one by one, fixing the spec, sending product questions back to the source, or turning a choice into an open one for an ADR.
   - Every spec opens with what the work delivers (releases and their version bump, new packages or services, migrations, configuration, feature flags, documentation), and clarifies the technical choices: those already made, each with its basis (a requirement, the existing architecture, an easy decision, an accepted ADR), and those still open, each of which requires an ADR, written with `adr`.
   - The spec is AI-XF 0.5 markdown, a superset of OKF 0.2, of type `Technical specs`. The line under its title shows the document type and the subject type: `**Technical specs** · **Feature**`, `**Bug fix**` or `**Refactoring**`. The design, the test plan and the implementation plan show theirs the same way.
   - The skill first settles the codebase scope (a single repo, an app in a monorepo, or several repos) and the folder the specs live in.
@@ -105,7 +106,7 @@ All seven skills publish their document as a draft in a pull request, and stop t
 
 `bug` activates when you ask your agent to write a bug report.[^bug] In Claude Code, invoke it directly with `/sdlc:bug <your report>`.
 
-Once the skills are installed, `specs` activates whenever you ask your agent to write, draft or refine a spec for a change.[^specs] In Claude Code, invoke it directly with `/sdlc:specs <your request>`.
+Once the skills are installed, `specs` activates whenever you ask your agent to write, draft, refine or review a spec for a change.[^specs] In Claude Code, invoke it directly with `/sdlc:specs <your request>`, `/sdlc:specs review <path to the spec>` or `/sdlc:specs resolve <path to the spec>`.
 
 `adr` activates when you ask for ADRs or the architecture decisions of a spec.[^adr] In Claude Code, invoke it directly with `/sdlc:adr <path to the spec>`.
 
