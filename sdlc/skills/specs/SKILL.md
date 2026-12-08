@@ -1,6 +1,6 @@
 ---
 name: specs
-description: Write a single high-quality technical spec document (AI-XF 0.6.2 markdown, a superset of OKF 0.3) for exactly one feature, bug fix, or refactoring. Starts by asking the kind (feature, bug report, refactoring request) and the source document, if any. With a source (e.g. functional requirements from the feature skill or a 12deg productkb feature, a bug report, a refactoring request), the spec links it and adds only the technical aspects, without repeating it; without one, it interviews the user to turn a messy, ambiguous request into a self-contained spec. Use when the user asks to write, draft, create, or refine a spec, technical spec, specification, or requirements for a change, or invokes the specs skill directly (e.g. /sdlc:specs in Claude Code).
+description: Write a single high-quality technical spec document (AI-XF 0.6.2 markdown, a superset of OKF 0.3) for exactly one feature, bug fix, or refactoring. Starts by asking the kind (feature, bug report, refactoring request) and the source document, if any. With a source (e.g. functional requirements from the feature skill or a 12deg productkb feature, a bug report, a refactoring request), the spec links it and adds only the technical aspects, without repeating it; without one, it interviews the user to turn a messy, ambiguous request into a self-contained spec. Also reviews a spec critically against its source (or its own requirements without one), writing each gap into the spec (review), and goes through those gaps with the user one by one (resolve). Use when the user asks to write, draft, create, refine, review or check a spec, technical spec, specification, or requirements for a change, to resolve or go through a spec's gaps, or invokes the specs skill directly (e.g. /sdlc:specs, /sdlc:specs review, /sdlc:specs resolve in Claude Code).
 ---
 
 # Specs
@@ -11,6 +11,19 @@ Produce one technical spec document, in markdown conforming to AI-XF 0.6.2 (see 
 - clarifies the technical choices, made and open, so the next steps don't decide them again (see [Technical choices](#technical-choices)).
 
 The user's input will be messy, unclear, ambiguous and full of holes. Your first job is to **ask questions and clarify intent**, not to write. Never assume: every fact, choice and inference that ends up in the spec must be validated by the user.
+
+## Usage
+
+```
+/sdlc:specs [<request>]                      # write a spec: starts with the kind and the source
+/sdlc:specs review <spec> [<source>]         # review a spec, writing each gap into it
+/sdlc:specs resolve <spec> [<gap numbers>]   # go through the gaps with the user, one by one
+```
+
+- **review:** critically reviews the spec against its source, or against its own requirements when it has none, and writes each gap into the spec as a numbered note, right after the content it refers to. It changes nothing else. See [review.md](review.md).
+- **resolve:** goes through the gap notes one at a time with the user, and settles each one: a fix to the spec, a question sent back to the source, a new open choice for an ADR, not a gap, or later. See [resolve.md](resolve.md).
+
+The rest of this file is about writing a spec; review and resolve follow their own files, with this file's rules on what a spec must hold.
 
 ## Kind and source
 
@@ -203,7 +216,8 @@ Type-specific questions to cover:
 6. In your final reply, give the pull request's URL, and list:
    - any open questions left in the spec;
    - the open technical choices, each to be settled in an ADR, with the next step: the adr skill (e.g. `/sdlc:adr <path to the spec>` in Claude Code);
-   - the side issues and what the user decided for each (separate spec / later discussion), so nothing is lost.
+   - the side issues and what the user decided for each (separate spec / later discussion), so nothing is lost;
+   - the next step: a critical review against the source with `/sdlc:specs review <path to the spec>`, then its gaps resolved with `/sdlc:specs resolve`.
 
 ## Publishing
 
