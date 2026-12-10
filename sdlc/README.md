@@ -1,5 +1,5 @@
 ---
-description: Agent skills for the software development life cycle (functional requirements, bug reports, technical specs, ADRs, designs, test plans, implementation plans), for Claude Code and other agents.
+description: Agent skills for the software development life cycle (functional requirements, bug reports, technical specs, ADRs, designs, test plans, implementation plans, codebase audits), for Claude Code and other agents.
 generated:
   at: 2026-11-01T12:24:42Z
   by: claude-code/2.1.316
@@ -15,6 +15,9 @@ sources:
   - id: agent-skills
     resource: https://agentskills.io
     title: Agent Skills specification
+  - id: audit
+    resource: sdlc/skills/audit/SKILL.md
+    title: audit skill
   - id: bug
     resource: sdlc/skills/bug/SKILL.md
     title: bug skill
@@ -53,7 +56,7 @@ type: Plugin
 
 Part of the [dzango-agent-plugins](../README.md) marketplace.
 
-Agent skills for the software development life cycle (functional requirements, bug reports, technical specs, ADRs, designs, test plans, implementation plans), for Claude Code and other agents.[^plugin]
+Agent skills for the software development life cycle (functional requirements, bug reports, technical specs, ADRs, designs, test plans, implementation plans, codebase audits), for Claude Code and other agents.[^plugin]
 
 ## Skills
 
@@ -98,7 +101,15 @@ Listed in the order they're used:
   - When a test plan exists for the spec, the constraint is that its tests pass: each test is assigned to a step, and they all pass after the last one.
   - A spec that isn't suitable is sent back to `specs`, on the user's go-ahead.
 
-All seven skills publish their document as a draft in a pull request, and stop there. The pull request's review and merge approve it: on merge, the [okf-approve](https://github.com/dzangolab/okf-actions/tree/main/approve) GitHub Action, run by the repository that contains the documents, marks them `stable` and records who vouched for them, following the repository's rules.[^specs]
+Apart from the life cycle above, `audit` takes stock of a whole codebase:[^audit]
+
+- `audit`: runs an independent, read-only audit of a codebase, or of an app in a monorepo, and records it in the project's knowledge base as a new folder of pages named after the date and time of the audit.[^audit]
+  - It covers security (with the OWASP baselines that fit the stack), AI and LLM integration, architecture and fitness for purpose, code quality, testing, performance, the data layer, dependencies, observability, infrastructure and documentation.
+  - Every finding has an ID, a severity, an effort, and evidence: a file and line range with the snippet that proves it; anything not fully verified is marked `Suspected`. Secrets are reported by location and type, never by value.
+  - The pages follow the knowledge base's own conventions: a verdict and scorecard, the project profile, an architecture diagram, strengths, the areas to improve, one findings page per area, an action plan, coverage and limitations, and open questions.
+  - It ignores earlier audits, and changes no existing file apart from the knowledge base's index or navigation; where the knowledge base disagrees with the code, the code wins and the mismatch is a finding.
+
+All eight skills publish their document as a draft in a pull request, and stop there. The pull request's review and merge approve it: on merge, the [okf-approve](https://github.com/dzangolab/okf-actions/tree/main/approve) GitHub Action, run by the repository that contains the documents, marks them `stable` and records who vouched for them, following the repository's rules.[^specs]
 
 ## Usage
 
@@ -115,6 +126,8 @@ Once the skills are installed, `specs` activates whenever you ask your agent to 
 `tests` activates when you ask for a test plan for a spec.[^tests] In Claude Code, invoke it directly with `/sdlc:tests <path to the spec>`.
 
 `plan` activates when you ask for an implementation plan for a spec.[^plan] In Claude Code, invoke it directly with `/sdlc:plan <path to the spec>`.
+
+`audit` activates when you ask your agent to audit or health-check a codebase.[^audit] In Claude Code, invoke it directly with `/sdlc:audit`, or `/sdlc:audit <app or path>` for one app in a monorepo.
 
 ## Install in Claude Code
 
@@ -137,6 +150,7 @@ The skills are plain [Agent Skills](https://agentskills.io) (a folder with a `SK
 
 ```
 npx skills add dzangolab/dzango-agent-plugins --skill adr
+npx skills add dzangolab/dzango-agent-plugins --skill audit
 npx skills add dzangolab/dzango-agent-plugins --skill bug
 npx skills add dzangolab/dzango-agent-plugins --skill design
 npx skills add dzangolab/dzango-agent-plugins --skill feature
@@ -147,6 +161,7 @@ npx skills add dzangolab/dzango-agent-plugins --skill tests
 
 [^adr]: adr skill, `sdlc/skills/adr/SKILL.md`
 [^agent-skills]: Agent Skills specification, https://agentskills.io
+[^audit]: audit skill, `sdlc/skills/audit/SKILL.md`
 [^bug]: bug skill, `sdlc/skills/bug/SKILL.md`
 [^design]: design skill, `sdlc/skills/design/SKILL.md`
 [^feature]: feature skill, `sdlc/skills/feature/SKILL.md`
